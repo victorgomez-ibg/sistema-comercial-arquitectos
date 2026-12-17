@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tu sistema comercial · Arquitectos · IGB NEXT LEVEL</title>
+  <meta name="description" content="Cuestionario para arquitectos: llena tus datos y obtén tu escalera de valor, proceso de venta, landing, contenido de 30 días, anuncios, prompts de imagen y tu skill personal para Claude y Orca.">
+  <meta name="theme-color" content="#0a1836">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+
+  <!-- Meta Pixel · IGB NEXT LEVEL (solo PageView y Lead, sin datos del cuestionario) -->
+  <script>
+  if (location.protocol.startsWith('http') && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1209605351199116');
+    fbq('track', 'PageView');
+  }
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1209605351199116&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+  <a class="saltar" href="#app">Saltar al contenido</a>
+  <header class="top no-print">
+    <div class="top__in">
+      <span class="marca"><b>IGB</b> NEXT LEVEL · Arquitectos</span>
+      <span class="guardado" id="guardado" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Portada -->
+    <section class="vista" id="v-inicio">
+      <div class="hero">
+        <p class="eyebrow">Herramienta del curso · Claude para arquitectos</p>
+        <h1>Tu sistema comercial, <em>listo para Claude.</em></h1>
+        <p class="lead">Responde un cuestionario de 15 a 20 minutos sobre tu despacho. Al final obtienes, hecho con tus datos:</p>
+        <ul class="entregables">
+          <li><b>PDF</b> con tu escalera de valor, proceso de venta, guiones de WhatsApp, tus números, landing, anuncios y 30 días de contenido.</li>
+          <li><b>Tu skill personal</b> para Orca / Claude Code y para Claude.ai: Claude ya conoce tu despacho y te hace landings, posts, reels, propuestas e imágenes con tu voz.</li>
+          <li><b>Prompt maestro</b> para pegar en cualquier chat o Proyecto de Claude.</li>
+        </ul>
+        <p class="nota">🔒 Tus respuestas se quedan <b>solo en este navegador</b>. No se envían a ningún servidor. Puedes cerrar y volver: se guarda solo.</p>
+        <div class="acciones">
+          <button class="btn btn--oro" id="b-empezar">Empezar</button>
+          <button class="btn" id="b-ejemplo">Ver con un ejemplo</button>
+          <label class="btn btn--sutil">Cargar respaldo (.json)<input type="file" id="f-importar" accept="application/json,.json" hidden></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuestionario -->
+    <section class="vista" id="v-form" hidden>
+      <nav class="pasos no-print" id="pasos" aria-label="Pasos del cuestionario"></nav>
+      <form id="form" novalidate autocomplete="off">
+        <div id="paso"></div>
+        <div class="nav-form">
+          <button type="button" class="btn" id="b-atras">← Atrás</button>
+          <span class="progreso" id="progreso"></span>
+          <button type="button" class="btn btn--oro" id="b-sig">Siguiente →</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Resultado -->
+    <section class="vista" id="v-res" hidden>
+      <div class="res-cab no-print">
+        <div>
+          <p class="eyebrow">Listo</p>
+          <h2 id="res-titulo">Tu sistema comercial</h2>
+          <p class="dim">Revisa, ajusta lo que quieras volviendo al cuestionario y descarga.</p>
+        </div>
+        <div class="acciones">
+          <button class="btn" id="b-editar">✎ Editar respuestas</button>
+          <button class="btn btn--sutil" id="b-respaldo">Guardar respaldo (.json)</button>
+        </div>
+      </div>
+
+      <div id="ladder-res" class="no-print"></div>
+
+      <div class="tabs no-print" role="tablist">
+        <button role="tab" class="tab" data-tab="doc" aria-selected="true">1 · Documento (PDF)</button>
+        <button role="tab" class="tab" data-tab="skill">2 · Skill para Orca / Claude</button>
+        <button role="tab" class="tab" data-tab="prompt">3 · Prompt maestro</button>
+        <button role="tab" class="tab" data-tab="instalar">4 · Cómo instalarlo</button>
+      </div>
+
+      <div class="panel" data-panel="doc">
+        <div class="barra no-print">
+          <button class="btn btn--oro" id="b-pdf">⬇ Descargar PDF</button>
+          <button class="btn" id="b-md">Descargar en texto (.md)</button>
+          <span class="dim">En la ventana de impresión elige «Guardar como PDF».</span>
+        </div>
+        <article class="doc" id="doc"></article>
+      </div>
+
+      <div class="panel" data-panel="skill" hidden>
+        <div class="barra">
+          <button class="btn btn--oro" id="b-zip">⬇ Descargar skill (.zip)</button>
+          <button class="btn" id="b-skillmd">Descargar SKILL.md</button>
+          <button class="btn" data-copiar="skill">Copiar</button>
+        </div>
+        <p class="dim">Nombre de tu skill: <code id="skill-nombre"></code>. En Orca o Claude Code la llamas escribiendo <code id="skill-slash"></code>, o simplemente pidiendo «hazme un post», «hazme mi landing», etc.</p>
+        <pre class="codigo" id="skill-txt"></pre>
+      </div>
+
+      <div class="panel" data-panel="prompt" hidden>
+        <div class="barra">
+          <button class="btn btn--oro" data-copiar="prompt">Copiar prompt maestro</button>
+          <button class="btn" id="b-promptmd">Descargar (.md)</button>
+        </div>
+        <p class="dim">Pégalo como <b>Instrucciones del Proyecto</b> en Claude.ai (Proyectos → Instrucciones) o al inicio de cualquier chat.</p>
+        <pre class="codigo" id="prompt-txt"></pre>
+      </div>
+
+      <div class="panel" data-panel="instalar" hidden>
+        <article class="doc doc--guia" id="guia"></article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="datos.js"></script>
+  <script src="generar.js"></script>
+  <script src="zip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
